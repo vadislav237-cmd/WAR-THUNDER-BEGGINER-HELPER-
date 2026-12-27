@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="sim.meta.title">Броня-сим — песочница бронепробития | WT Старт</title>
+  <meta name="description" content="Броня-сим — браузерная песочница бронепробития в духе ArmorSim: собирай преграду из листов брони, выбирай снаряд США, СССР или Германии и смотри, что решит расчёт." data-i18n-attr="content:sim.meta.desc">
+  <meta name="theme-color" content="#0a1015">
+  <meta property="og:title" content="Броня-сим — песочница бронепробития" data-i18n-attr="content:sim.meta.ogTitle">
+  <meta property="og:description" content="Собери броню. Выбери снаряд. Выстрели. Интерактивная мини-игра для новичков в War Thunder." data-i18n-attr="content:sim.meta.ogDesc">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ff5c3a'/%3E%3Cpath d='M20 7 33 32h-7.6L20 21.6 14.6 32H7L20 7Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/oswald-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/armor-sim.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Перейти к содержанию</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="WT Старт — на главную" data-i18n-attr="aria-label:common.logoHomeAria">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff7a4f"/>
+                <stop offset="1" stop-color="#e33f2b"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+            <path d="M20 6.5 33.5 32.5h-8L20 22.2l-5.5 10.3h-8L20 6.5Z" fill="#fff"/>
+            <path d="M20 27.2 23.4 33.5h-6.8L20 27.2Z" fill="#8f1f12" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__title">WT <b data-i18n="common.logoB">Старт</b></span>
+          <span class="logo__sub" data-i18n="common.logoSub">гид новичка</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:common.navAria">
+        <a class="nav__link" href="index.html#directions" data-i18n="common.nav.directions">Направления</a>
+        <a class="nav__link" href="index.html#steps" data-i18n="common.nav.steps">5 шагов</a>
+        <a class="nav__link" href="index.html#basics" data-i18n="common.nav.basics">Шпаргалка</a>
+        <a class="nav__link" href="index.html#checklist" data-i18n="common.nav.checklist">Чек-лист</a>
+        <a class="nav__link" href="index.html#glossary" data-i18n="common.nav.glossary">Словарь</a>
+        <a class="nav__link nav__link--game is-active" href="armor-sim.html" aria-current="page">
+          <svg class="icon nav__link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7L7 5Z"/></svg>
+          <span data-i18n="common.nav.game">Броня-сим</span>
+        </a>
+        <a class="btn btn--primary nav__cta" href="index.html#steps" data-i18n="sim.navCta">К гиду</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:common.langSwitch">
+          <button class="lang-switch__btn is-active" type="button" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
+          <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <a class="btn btn--primary btn--sm header__cta" href="index.html">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+          <span data-i18n="sim.header.cta">К гиду</span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Открыть меню" data-i18n-attr="aria-label:common.menu.open">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="sim-hero container" aria-labelledby="sim-title">
+      <div class="sim-hero__text">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="sim.hero.eyebrow">Игра · бронепробитие</span></p>
+        <h1 class="sim-hero__title" id="sim-title" data-i18n-html="sim.hero.titleHtml">Собери броню.<br><span>Выбери снаряд.</span><br>Выстрели.</h1>
+        <p class="sim-hero__lead" data-i18n="sim.hero.lead">Песочница бронепробития в духе ArmorSim: составь преграду из листов брони, выбери снаряд из арсенала США, СССР или Германии — а исход решает расчёт, а не анимация.</p>
+        <div class="sim-hero__actions">
+          <a class="btn btn--primary btn--lg" href="#sim-game">
+            <span data-i18n="sim.hero.ctaFire">К выстрелу</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#sim-how" data-i18n="sim.hero.ctaHow">Как считается</a>
+        </div>
+      </div>
+
+      <section class="sim-brief" aria-label="Коротко об игре" data-i18n-attr="aria-label:sim.brief.aria">
+        <span class="kicker kicker--plain" data-i18n="sim.brief.kicker">Брифинг</span>
+        <ul class="sim-brief__list">
+          <li>
+            <strong data-i18n="sim.brief.item1Title">6 снарядов</strong>
+            <span data-i18n="sim.brief.item1Text">калиберные ББ и оперённые подкалиберные ОБПС трёх арсеналов</span>
+          </li>
+          <li>
+            <strong data-i18n="sim.brief.item2Title">До 3 листов</strong>
+            <span data-i18n="sim.brief.item2Text">сталь, алюминий или композит, толщина 10–300 мм, наклон 0–75°</span>
+          </li>
+          <li>
+            <strong data-i18n="sim.brief.item3Title">2 режима</strong>
+            <span data-i18n="sim.brief.item3Text">свободная песочница и 5 испытаний с очками и рекордом</span>
+          </li>
+        </ul>
+        <p class="sim-brief__note" data-i18n-html="sim.brief.noteHtml">Упрощённая учебная модель. Оригинал вдохновения — <a href="https://store.steampowered.com/app/5159810/ArmorSim/" target="_blank" rel="noopener noreferrer">ArmorSim в Steam <span aria-hidden="true">↗</span></a>.</p>
+      </section>
+    </section>
+
+    <!-- ================= GAME ================= -->
+    <section class="section sim-game" aria-labelledby="sim-game-title">
+      <div class="container" id="sim-game">
+        <h2 class="sr-only" id="sim-game-title" data-i18n="sim.game.title">Игровое поле «Броня-сим»</h2>
+
+        <div class="sim-shell" data-sim>
+          <div class="sim-topbar">
+            <div class="sim-modes" role="group" aria-label="Режим игры" data-i18n-attr="aria-label:sim.modes.aria">
+              <button class="sim-mode is-active" type="button" data-mode="sandbox" aria-pressed="true" data-i18n="sim.mode.sandbox">Песочница</button>
+              <button class="sim-mode" type="button" data-mode="trials" aria-pressed="false">
+                <span data-i18n="sim.mode.trials">Испытания</span>
+                <span class="sim-mode__badge" data-trials-badge>0 / 5</span>
+              </button>
+            </div>
+            <div class="sim-stats" role="group" aria-label="Статистика" data-i18n-attr="aria-label:sim.stats.aria">
+              <div class="sim-stat" data-stat-sandbox>
+                <span data-i18n="sim.stat.shots">Выстрелов</span>
+                <strong data-stat-shots>0</strong>
+              </div>
+              <div class="sim-stat" data-stat-trials hidden>
+                <span data-i18n="sim.stat.task">Задача</span>
+                <strong data-stat-task>1 / 5</strong>
+              </div>
+              <div class="sim-stat" data-stat-trials hidden>
+                <span data-i18n="sim.stat.score">Очки</span>
+                <strong data-stat-score>0</strong>
+              </div>
+              <div class="sim-stat" data-stat-trials hidden>
+                <span data-i18n="sim.stat.best">Рекорд</span>
+                <strong data-stat-best>—</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-layout">
+            <!-- Задание испытания -->
+            <div class="sim-task" data-task-panel hidden>
+              <div class="sim-task__head">
+                <span class="kicker kicker--plain" data-task-kicker data-i18n="sim.task.kickerInitial">Испытание 1 из 5</span>
+                <span class="sim-task__dots" data-task-dots aria-hidden="true"></span>
+              </div>
+              <h3 class="sim-task__title" data-task-title></h3>
+              <p class="sim-task__text" data-task-text></p>
+              <div class="sim-task__foot">
+                <p class="sim-task__feedback" data-task-feedback role="status"></p>
+                <button class="btn btn--outline btn--sm" type="button" data-task-next hidden data-i18n="sim.task.next">Следующая задача</button>
+              </div>
+            </div>
+
+            <!-- Сцена -->
+            <div class="sim-stage" data-stage>
+              <div class="sim-stage__hud">
+                <div class="sim-verdict" data-verdict data-state="idle">
+                  <span class="sim-verdict__icon" aria-hidden="true">
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+                  </span>
+                  <span class="sim-verdict__text">
+                    <strong data-verdict-title data-i18n="sim.verdict.ready">Готов к выстрелу</strong>
+                    <span data-verdict-sub data-i18n="sim.verdict.readySub">Настрой цель и снаряд</span>
+                  </span>
+                </div>
+                <span class="sim-stage__chip" data-canvas-chip data-i18n="sim.scale.800">800 м</span>
+              </div>
+
+              <svg class="sim-canvas" data-canvas viewBox="0 0 800 420" role="img" aria-labelledby="sim-canvas-title sim-canvas-desc">
+                <title id="sim-canvas-title" data-i18n="sim.canvas.title">Схема выстрела</title>
+                <desc id="sim-canvas-desc" data-i18n="sim.canvas.desc">Мишень из листов брони</desc>
+              </svg>
+
+              <div class="sim-stage__legend" aria-hidden="true">
+                <span><i class="sim-dot sim-dot--steel"></i><span data-i18n="sim.legend.steel">сталь</span></span>
+                <span><i class="sim-dot sim-dot--alu"></i><span data-i18n="sim.legend.alu">алюминий</span></span>
+                <span><i class="sim-dot sim-dot--comp"></i><span data-i18n="sim.legend.comp">композит</span></span>
+              </div>
+            </div>
+
+            <!-- Настройки -->
+            <section class="sim-side" aria-label="Настройки выстрела" data-i18n-attr="aria-label:sim.side.aria">
+              <div class="sim-block" role="group" aria-labelledby="sim-round-title">
+                <div class="sim-block__head">
+                  <span class="sim-step" aria-hidden="true">01</span>
+                  <h3 id="sim-round-title" data-i18n="sim.block.round">Снаряд</h3>
+                  <span class="sim-block__meta" data-round-meta data-i18n="sim.roundMeta.initial">США · ОБПС</span>
+                </div>
+
+                <div class="sim-nations" role="group" aria-label="Арсенал" data-i18n-attr="aria-label:sim.nations.aria">
+                  <button class="sim-nation is-active" type="button" data-nation="usa" aria-pressed="true" data-i18n="sim.nation.usa">США</button>
+                  <button class="sim-nation" type="button" data-nation="ussr" aria-pressed="false" data-i18n="sim.nation.ussr">СССР / Россия</button>
+                  <button class="sim-nation" type="button" data-nation="germany" aria-pressed="false" data-i18n="sim.nation.germany">Германия</button>
+                </div>
+
+                <div class="sim-rounds" role="group" aria-label="Снаряды выбранного арсенала" data-rounds data-i18n-attr="aria-label:sim.rounds.aria"></div>
+                <div class="sim-round-card" data-round-card></div>
+                <p class="sim-lock-note" data-round-lock hidden></p>
+              </div>
+
+              <div class="sim-block" role="group" aria-labelledby="sim-distance-title">
+                <div class="sim-block__head">
+                  <span class="sim-step" aria-hidden="true">02</span>
+                  <h3 id="sim-distance-title" data-i18n="sim.block.distance">Дистанция</h3>
+                  <output class="sim-block__value" for="sim-distance" data-distance-output data-i18n="sim.scale.800">800 м</output>
+                </div>
+                <div class="sim-range">
+                  <input class="sim-range__input" id="sim-distance" type="range" min="100" max="2000" step="100" value="800" aria-labelledby="sim-distance-title" aria-describedby="sim-distance-hint">
+                  <div class="sim-range__scale" aria-hidden="true"><span data-i18n="sim.scale.100">100 м</span><span data-i18n="sim.scale.1000">1 000 м</span><span data-i18n="sim.scale.2000">2 000 м</span></div>
+                </div>
+                <p class="sim-hint" id="sim-distance-hint" data-distance-hint></p>
+                <p class="sim-lock-note" data-distance-lock hidden></p>
+              </div>
+
+              <div class="sim-block" role="group" aria-labelledby="sim-target-title">
+                <div class="sim-block__head">
+                  <span class="sim-step" aria-hidden="true">03</span>
+                  <h3 id="sim-target-title" data-i18n="sim.block.target">Цель</h3>
+                  <button class="sim-reset" type="button" data-target-reset data-i18n="sim.target.reset">Сбросить</button>
+                </div>
+                <div class="sim-presets" role="group" aria-label="Готовые цели" data-presets data-i18n-attr="aria-label:sim.presets.aria"></div>
+                <div class="sim-layers" data-layers></div>
+                <button class="sim-add" type="button" data-add-layer>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                  <span data-i18n="sim.target.add">Добавить лист</span>
+                  <span data-layer-count>2 / 3</span>
+                </button>
+                <p class="sim-lock-note" data-target-lock hidden></p>
+              </div>
+            </section>
+
+            <!-- Выстрел -->
+            <div class="sim-firebar">
+              <p class="sim-summary" data-summary></p>
+              <button class="btn btn--primary btn--lg sim-fire" type="button" data-fire>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+                <span data-fire-label data-i18n="sim.fire.label">Выстрел</span>
+              </button>
+            </div>
+
+            <!-- Результат -->
+            <div class="sim-result" data-result aria-live="polite"></div>
+          </div>
+
+          <p class="sim-disclaimer" data-i18n="sim.disclaimer">«Броня-сим» — упрощённая учебная модель для наглядности. Она не повторяет расчёты ArmorSim и не подходит для реальных оценок бронезащиты.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= HOW ================= -->
+    <section class="section sim-how" aria-labelledby="sim-how-title">
+      <div class="container" id="sim-how">
+        <header class="section-head reveal">
+          <div>
+            <span class="kicker" data-i18n-html="sim.how.kicker"><b>?</b> Механика</span>
+            <h2 class="section-title" id="sim-how-title" data-i18n-html="sim.how.title">Как считается <span class="accent">выстрел</span></h2>
+          </div>
+          <p class="section-sub" data-i18n="sim.how.sub">Шесть правил, по которым модель разбирает каждый лист. Все числа игровые и округлённые: это наглядная песочница, а не баллистическая лаборатория.</p>
+        </header>
+
+        <div class="sim-how__grid">
+          <article class="sim-how-card reveal">
+            <span class="sim-how-card__num">01</span>
+            <h3 data-i18n="sim.how.c1.title">Пробитие на дистанции</h3>
+            <p data-i18n="sim.how.c1.text">У каждого снаряда два паспортных числа: пробитие на 0 и на 2000 м. Между ними работает линейная интерполяция — чем дальше цель, тем меньше остаётся запаса.</p>
+            <code class="sim-formula">P(d) = P₀ + (P₂₀₀₀ − P₀) · d / 2000</code>
+          </article>
+
+          <article class="sim-how-card reveal" style="--reveal-delay: .05s">
+            <span class="sim-how-card__num">02</span>
+            <h3 data-i18n="sim.how.c2.title">Угол и приведённая броня</h3>
+            <p data-i18n="sim.how.c2.text">Наклон листа от вертикали при горизонтальном выстреле и есть угол встречи. Приведённая толщина растёт как 1 / cos угла и умножается на коэффициент материала: сталь 1,0, композит 0,8, алюминий 0,6.</p>
+            <code class="sim-formula">R = t · k / cos(θ − n)</code>
+          </article>
+
+          <article class="sim-how-card reveal" style="--reveal-delay: .1s">
+            <span class="sim-how-card__num">03</span>
+            <h3 data-i18n="sim.how.c3.title">Нормализация</h3>
+            <p data-i18n="sim.how.c3.text">Снаряд не идёт строго по нормали: тяжёлый калиберный ББ с наконечником сильнее «зарывается» в броню и поворачивает к ней. Поэтому у ББ нормализация 4–6°, а у оперённых подкалиберных ОБПС — всего 1,5–2°.</p>
+            <code class="sim-formula" data-i18n-html="sim.how.c3.formula">θ<sub>эфф</sub> = θ − n</code>
+          </article>
+
+          <article class="sim-how-card reveal" style="--reveal-delay: .05s">
+            <span class="sim-how-card__num">04</span>
+            <h3 data-i18n="sim.how.c4.title">Рикошет и переагрегация</h3>
+            <p data-i18n="sim.how.c4.text">Если эффективный угол достигает порога снаряда (у ББ 65–67°, у ОБПС 72–73°), выстрел уходит в сторону. Но лист тоньше 0,35 калибра не держит снаряд: угол встречи уменьшается, а порог рикошета растёт — это переагрегация.</p>
+            <code class="sim-formula" data-i18n-html="sim.how.c4.formula">t &lt; 0,35 · D → +6° к порогу</code>
+          </article>
+
+          <article class="sim-how-card reveal" style="--reveal-delay: .1s">
+            <span class="sim-how-card__num">05</span>
+            <h3 data-i18n="sim.how.c5.title">Остаток пробития и скорость</h3>
+            <p data-i18n="sim.how.c5.text">Листы проходятся по порядку: из запаса пробития вычитается приведённая толщина. Не хватило — снаряд застревает в этом листе. Прошёл все — пробитие, а остаток скорости считается по корню из доли остатка.</p>
+            <code class="sim-formula" data-i18n-html="sim.how.c5.formula">v′ = v · √(P<sub>ост</sub> / P)</code>
+          </article>
+
+          <article class="sim-how-card reveal" style="--reveal-delay: .15s">
+            <span class="sim-how-card__num">06</span>
+            <h3 data-i18n="sim.how.c6.title">Чего здесь нет</h3>
+            <p data-i18n="sim.how.c6.text">Нет деформации и разрушения брони, осколков, заброневого действия, разнесённых преград, динамической защиты и активной защиты. Анимация на схеме — только наглядность: результат рассчитывается сразу, до первого кадра.</p>
+            <code class="sim-formula" data-i18n-html="sim.how.c6.formula">без осколков, ДЗ и деформации</code>
+          </article>
+        </div>
+
+        <div class="sim-how__note reveal">
+          <p data-i18n-html="sim.how.noteHtml"><strong>Честно об упрощении.</strong> «Броня-сим» вдохновлена песочницей <a href="https://store.steampowered.com/app/5159810/ArmorSim/" target="_blank" rel="noopener noreferrer">ArmorSim в Steam <span aria-hidden="true">↗</span></a>, но не является её копией: в оригинале работают численные решатели терминальной баллистики, материалы с сотнями параметров и разрушение преград. Здесь — шесть снарядов, три материала и прозрачная формула, по которой можно учиться читать броню. Названия боеприпасов и их характеристики приведены в справочных целях.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo" href="index.html" aria-label="WT Старт — на главную" data-i18n-attr="aria-label:common.logoHomeAria">
+            <span class="logo__mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" focusable="false">
+                <defs>
+                  <linearGradient id="logo-grad-footer" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ff7a4f"/>
+                    <stop offset="1" stop-color="#e33f2b"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="10" fill="url(#logo-grad-footer)"/>
+                <path d="M20 6.5 33.5 32.5h-8L20 22.2l-5.5 10.3h-8L20 6.5Z" fill="#fff"/>
+              </svg>
+            </span>
+            <span class="logo__text">
+              <span class="logo__title">WT <b data-i18n="common.logoB">Старт</b></span>
+              <span class="logo__sub" data-i18n="common.logoSub">гид новичка</span>
+            </span>
+          </a>
+          <p data-i18n="sim.footer.brand">Короткий и честный гид для тех, кто делает первые шаги в War Thunder. «Броня-сим» помогает на пальцах понять угол, приведённую броню и снаряды.</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Разделы сайта" data-i18n-attr="aria-label:common.footer.nav">
+          <h3 data-i18n="common.footer.sections">Разделы</h3>
+          <a href="index.html#directions" data-i18n="common.nav.directions">Направления</a>
+          <a href="index.html#steps" data-i18n="common.footer.steps">5 шагов до боя</a>
+          <a href="index.html#basics" data-i18n="common.nav.basics">Шпаргалка</a>
+          <a href="index.html#checklist" data-i18n="common.nav.checklist">Чек-лист</a>
+          <a href="index.html#glossary" data-i18n="common.nav.glossary">Словарь</a>
+          <a href="armor-sim.html" data-i18n="common.footer.game">Броня-сим — игра</a>
+        </nav>
+
+        <div class="footer__col">
+          <h3 data-i18n="common.footer.links">Полезные ссылки</h3>
+          <a href="https://warthunder.com/ru" target="_blank" rel="noopener noreferrer"><span data-i18n="common.footer.official">Официальный сайт</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://wiki.warthunder.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="common.footer.wiki">War Thunder Wiki</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://warthunder.com/ru/news" target="_blank" rel="noopener noreferrer"><span data-i18n="common.footer.news">Новости и обновления</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://store.steampowered.com/app/5159810/ArmorSim/" target="_blank" rel="noopener noreferrer"><span data-i18n="common.footer.armorSim">ArmorSim в Steam — первоисточник идеи</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p data-i18n="sim.footer.bottom">© 2026 WT Старт. Неофициальный фан-сайт, не связан с Gaijin Entertainment. War Thunder — товарный знак Gaijin Entertainment. «Броня-сим» — фанатская мини-игра по мотивам ArmorSim, не связана с её разработчиком; ArmorSim — товарный знак Timerlan Galimov. Числа в игре игровые и не являются руководством для реальных расчётов.</p>
+        <a class="footer__up" href="#top"><span data-i18n="common.footer.up">Наверх</span> <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/armor-sim-i18n.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/armor-sim-tanks.js" defer></script>
+  <script src="assets/js/armor-sim.js" defer></script>
+</body>
+</html>

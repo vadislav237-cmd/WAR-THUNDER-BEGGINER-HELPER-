@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="meta.title">WT Старт — гид для начинающих игроков в War Thunder</title>
+  <meta name="description" content="Понятный гид по War Thunder для новичков: с чего начать, какое направление выбрать, чем стрелять, как настроить экипаж и не слить серебряных львов." data-i18n-attr="content:meta.desc">
+  <meta name="theme-color" content="#0a1015">
+  <meta property="og:title" content="WT Старт — гид для начинающих игроков в War Thunder" data-i18n-attr="content:meta.ogTitle">
+  <meta property="og:description" content="Первые бои без паники: пять шагов, шпаргалка, чек-лист и словарь новичка." data-i18n-attr="content:meta.ogDesc">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-tank.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23ff5c3a'/%3E%3Cpath d='M20 7 33 32h-7.6L20 21.6 14.6 32H7L20 7Z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/manrope-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/oswald-cyr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/hero-tank.jpg" as="image">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="common.skip">Перейти к содержанию</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="logo" href="#top" aria-label="WT Старт — на главную" data-i18n-attr="aria-label:common.logoHomeAria">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false">
+            <defs>
+              <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ff7a4f"/>
+                <stop offset="1" stop-color="#e33f2b"/>
+              </linearGradient>
+            </defs>
+            <rect width="40" height="40" rx="10" fill="url(#logo-grad)"/>
+            <path d="M20 6.5 33.5 32.5h-8L20 22.2l-5.5 10.3h-8L20 6.5Z" fill="#fff"/>
+            <path d="M20 27.2 23.4 33.5h-6.8L20 27.2Z" fill="#8f1f12" opacity=".55"/>
+          </svg>
+        </span>
+        <span class="logo__text">
+          <span class="logo__title">WT <b data-i18n="common.logoB">Старт</b></span>
+          <span class="logo__sub" data-i18n="common.logoSub">гид новичка</span>
+        </span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Основная навигация" data-i18n-attr="aria-label:common.navAria">
+        <a class="nav__link" href="#directions" data-i18n="common.nav.directions">Направления</a>
+        <a class="nav__link" href="#steps" data-i18n="common.nav.steps">5 шагов</a>
+        <a class="nav__link" href="#basics" data-i18n="common.nav.basics">Шпаргалка</a>
+        <a class="nav__link" href="#checklist" data-i18n="common.nav.checklist">Чек-лист</a>
+        <a class="nav__link" href="#glossary" data-i18n="common.nav.glossary">Словарь</a>
+        <a class="nav__link nav__link--game" href="armor-sim.html">
+          <svg class="icon nav__link-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7L7 5Z"/></svg>
+          <span data-i18n="common.nav.game">Броня-сим</span>
+        </a>
+        <a class="btn btn--primary nav__cta" href="#steps" data-i18n="common.nav.start">Начать путь</a>
+      </nav>
+
+      <div class="header__actions">
+        <div class="lang-switch" role="group" aria-label="Язык сайта" data-i18n-attr="aria-label:common.langSwitch">
+          <button class="lang-switch__btn is-active" type="button" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
+          <button class="lang-switch__btn" type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+        </div>
+        <a class="header__progress" href="#checklist" data-progress-pill aria-label="Прогресс чек-листа: 0 из 8">
+          <span class="header__progress-dot" aria-hidden="true"></span>
+          <span data-progress-short>0 / 8</span>
+        </a>
+        <a class="btn btn--primary btn--sm header__cta" href="#steps">
+          <span data-i18n="common.start">Начать</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Открыть меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <article class="hero__main">
+          <img class="hero__img" src="assets/images/hero-tank.jpg" alt="Боевая машина пехоты выезжает из туманного леса на фоне пожара" width="1500" height="1000" fetchpriority="high" data-i18n-attr="alt:hero.imgAlt">
+          <div class="hero__overlay" aria-hidden="true"></div>
+
+          <div class="hero__content">
+            <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Гид новичка · 2026</span></p>
+            <h1 class="hero__title" id="hero-title" data-i18n-html="hero.titleHtml">Первые бои —<br><span>без паники.</span></h1>
+            <p class="hero__lead" data-i18n="hero.lead">Короткий путь от «куда нажимать?» до уверенных фрагов. Без сложных терминов, лишних трат и тильта после первого боя.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary btn--lg" href="#steps">
+                <span data-i18n="hero.ctaStart">С чего начать</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn--ghost btn--lg" href="#checklist">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                <span data-i18n="hero.ctaChecklist">Чек-лист новичка</span>
+              </a>
+            </div>
+          </div>
+
+          <dl class="hero__stats" aria-label="Коротко о гиде" data-i18n-attr="aria-label:hero.statsAria">
+            <div class="hero__stat">
+              <dt>3</dt>
+              <dd data-i18n="hero.stat.directions">направления</dd>
+            </div>
+            <div class="hero__stat">
+              <dt>5</dt>
+              <dd data-i18n="hero.stat.steps">шагов до боя</dd>
+            </div>
+            <div class="hero__stat">
+              <dt>10</dt>
+              <dd data-i18n="hero.stat.reading">минут чтения</dd>
+            </div>
+          </dl>
+        </article>
+
+        <div class="hero__side" role="group" aria-label="Твой прогресс и совет дня" data-i18n-attr="aria-label:side.aria">
+          <article class="side-card side-card--progress" data-progress-card>
+            <div class="side-card__head">
+              <span class="overline" data-i18n="progress.overline">Твой старт</span>
+              <span class="side-card__count" data-progress-count>0 / 8</span>
+            </div>
+            <div class="progress-card__main">
+              <div class="progress-ring" data-progress-ring style="--p: 0" role="img" aria-label="Пройдено 0 процентов чек-листа">
+                <div class="progress-ring__inner">
+                  <strong data-progress-percent>0%</strong>
+                  <span data-i18n="progress.doneLabel">пройдено</span>
+                </div>
+              </div>
+              <div class="progress-card__text">
+                <h2 data-i18n="progress.title">Чек-лист первых боёв</h2>
+                <p data-progress-message data-i18n="progress.msg.empty">Отмечай шаги — прогресс сохранится в браузере.</p>
+                <a class="text-link" href="#checklist">
+                  <span data-i18n="progress.link">Открыть чек-лист</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              </div>
+            </div>
+            <div class="progress-card__steps" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </article>
+
+          <article class="side-card side-card--tip tip" data-tip aria-roledescription="карусель" aria-label="Совет дня" data-i18n-attr="aria-roledescription:tip.role; aria-label:tip.regionAria">
+            <span class="tag tag--amber tip__tag"><span data-i18n="tip.tag">Совет дня</span> <span class="tip__count" data-tip-count>1 / 8</span></span>
+
+            <div class="tip__viewport">
+              <div class="tip__slide is-active" data-tip-slide role="group" aria-roledescription="слайд" aria-label="1 из 8" data-i18n-attr="aria-roledescription:tip.slideRole">
+                <div class="side-card__media">
+                  <img src="assets/images/mig-29.jpg" alt="Истребитель МиГ-29 в полёте" width="596" height="335" decoding="async" style="object-position: 50% 45%" data-i18n-attr="alt:tip.1.alt">
+                </div>
+                <div class="side-card__body">
+                  <p data-i18n="tip.1.text">Не гонись за топами. Одна ветка, доведённая до конца, полезнее пяти заброшенных.</p>
+                  <a class="text-link" href="#directions">
+                    <span data-i18n="tip.1.link">Выбрать направление</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="tip__slide" data-tip-slide role="group" aria-roledescription="слайд" aria-label="2 из 8" data-i18n-attr="aria-roledescription:tip.slideRole">
+                <div class="side-card__media">
+                  <img src="assets/images/direction-ground.jpg" alt="Танк едет по каменистой земле на фоне гор и тумана" width="1440" height="1080" loading="lazy" decoding="async" style="object-position: 50% 58%" data-i18n-attr="alt:tip.2.alt">
+                </div>
+                <div class="side-card__body">
+                  <p data-i18n="tip.2.text">Прямой угол — подарок для чужого снаряда. Разворачивай корпус «ромбом» и прячься за укрытием.</p>
+                  <a class="text-link" href="armor-sim.html">
+                    <span data-i18n="tip.2.link">Проверить в «Броня-сим»</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="tip__slide" data-tip-slide role="group" aria-roledescription="слайд" aria-label="3 из 8" data-i18n-attr="aria-roledescription:tip.slideRole">
+                <div class="side-card__media">
+                  <img src="assets/images/direction-air.jpg" alt="Звено истребителей летит над горами на закате" width="1440" height="1080" loading="lazy" decoding="async" style="object-position: 58% 46%" data-i18n-attr="alt:tip.3.alt">
+                </div>
+                <div class="side-card__body">
+                  <p data-i18n="tip.3.text">Самолёт без скорости и высоты — лёгкая цель. Следи за энергией, а не только за прицелом.</p>
+                  <a class="text-link" href="#directions">
+                    <span data-i18n="tip.3.link">Подробнее про авиацию</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="tip__slide" data-tip-slide role="group" aria-roledescription="слайд" aria-label="4 из 8" data-i18n-attr="aria-roledescription:tip.slideRole">
+                <div class="side-card__media">
+                  <img src="assets/images/direction-naval.jpg" alt="Линейный корабль идёт сквозь штормовое море" width="1440" height="1080" loading="lazy" decoding="async" style="object-position: 44% 54%" data-i18n-attr="alt:tip.4.alt">
+                </div>
+                <div class="side-card__body">
+                  <p data-i18n="tip.4.text">Не пали по далёким целям впустую. Сначала научись читать дистанцию — залп по готовности сильнее.</p>
+                  <a class="text-link" href="#basics">
+                    <span data-i18n="tip.4.link">Шпаргалка по снарядам</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="tip__slide" data-tip-slide role="group" aria-roledescription="слайд" aria-label="5 из 8" data-i18n-attr="aria-roledescription:tip.slideRole">
+                <div class="side-card__media">
+                  <img src="assets/images/quote-tanks.jpg" alt="Танк стреляет из орудия на фоне взрыва" width="1520" height="820" loading="lazy" decoding="async" style="object-position: 48% 58%" data-i18n-attr="alt:tip.5.alt">
+                </div>
+                <div class="side-card__body">
+                  <p data-i18n="tip.5.text">Один честный разбор боя стоит десяти боёв вслепую. Включи повтор и найди, где тебя заметили.</p>
+                  <a class="text-link" href="#steps">
+                    <span data-i18n="tip.5.link">Пять шагов до боя</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="tip__slide" data-tip-slide role="group" aria-roledescription="слайд" aria-label="6 из 8" data-i18n-attr="aria-roledescription:tip.slideRole">
+                <div class="side-card__media">
+                  <img src="assets/images/hero-tank.jpg" alt="Боевая машина пехоты выезжает из туманного леса на фоне пожара" width="1500" height="1000" loading="lazy" decoding="async" style="object-position: 62% 58%" data-i18n-attr="alt:tip.6.alt">
+                </div>
+                <div class="side-card__body">
+                  <p data-i18n="tip.6.text">Сначала ремкомплект и огнетушитель, потом новая техника. Резервы дёшевы в ремонте и прощают ошибки.</p>
+                  <a class="text-link" href="#checklist">
+                    <span data-i18n="tip.6.link">Открыть чек-лист</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="tip__slide" data-tip-slide role="group" aria-roledescription="слайд" aria-label="7 из 8" data-i18n-attr="aria-roledescription:tip.slideRole">
+                <div class="side-card__media">
+                  <img src="assets/images/tip-abrams-move.jpg" alt="Танк M1 Abrams с членом экипажа в люке идёт вдоль скал" width="760" height="562" loading="lazy" decoding="async" style="object-position: 46% 52%" data-i18n-attr="alt:tip.7.alt">
+                </div>
+                <div class="side-card__body">
+                  <p data-i18n="tip.7.text">Выстрелил — не стой на месте: смени позицию. Враг уже заметил вспышку и наводит орудие.</p>
+                  <a class="text-link" href="#checklist">
+                    <span data-i18n="tip.7.link">Открыть чек-лист</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="tip__slide" data-tip-slide role="group" aria-roledescription="слайд" aria-label="8 из 8" data-i18n-attr="aria-roledescription:tip.slideRole">
+                <div class="side-card__media">
+                  <img src="assets/images/tip-abrams-smoke.jpg" alt="Танк M1A1 Abrams ставит дымовую завесу в пустыне" width="760" height="502" loading="lazy" decoding="async" style="object-position: 34% 50%" data-i18n-attr="alt:tip.8.alt">
+                </div>
+                <div class="side-card__body">
+                  <p data-i18n="tip.8.text">Дым — твой союзник: он рвёт врагу линию прицела и даёт время уйти из-под огня.</p>
+                  <a class="text-link" href="#basics">
+                    <span data-i18n="tip.8.link">Шпаргалка по броне</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <button class="tip__nav tip__nav--prev" type="button" data-tip-prev aria-label="Предыдущий совет" data-i18n-attr="aria-label:tip.prevAria">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg>
+            </button>
+            <button class="tip__nav tip__nav--next" type="button" data-tip-next aria-label="Следующий совет" data-i18n-attr="aria-label:tip.nextAria">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+            </button>
+
+            <div class="tip__controls">
+              <div class="tip__dots" role="group" aria-label="Выбор совета" data-i18n-attr="aria-label:tip.dotsAria">
+                <button class="tip__dot is-active" type="button" data-tip-dot="0" aria-label="Совет 1 из 8" aria-current="true"></button>
+                <button class="tip__dot" type="button" data-tip-dot="1" aria-label="Совет 2 из 8"></button>
+                <button class="tip__dot" type="button" data-tip-dot="2" aria-label="Совет 3 из 8"></button>
+                <button class="tip__dot" type="button" data-tip-dot="3" aria-label="Совет 4 из 8"></button>
+                <button class="tip__dot" type="button" data-tip-dot="4" aria-label="Совет 5 из 8"></button>
+                <button class="tip__dot" type="button" data-tip-dot="5" aria-label="Совет 6 из 8"></button>
+                <button class="tip__dot" type="button" data-tip-dot="6" aria-label="Совет 7 из 8"></button>
+                <button class="tip__dot" type="button" data-tip-dot="7" aria-label="Совет 8 из 8"></button>
+              </div>
+              <button class="tip__pause" type="button" data-tip-pause aria-label="Остановить смену советов" aria-pressed="false">
+                <svg class="icon tip__icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>
+                <svg class="icon tip__icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg>
+              </button>
+            </div>
+
+            <span class="sr-only" role="status" aria-live="polite" data-tip-status></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DIRECTIONS ================= -->
+    <section class="section" id="directions" aria-labelledby="directions-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="kicker" data-i18n-html="directions.kicker"><b>01</b> Направление</span>
+            <h2 class="section-title" id="directions-title" data-i18n-html="directions.titleHtml">С чего тебе будет <span class="accent">интереснее?</span></h2>
+          </div>
+          <p class="section-sub" data-i18n="directions.sub">Три больших мира в одной игре. Переключай вкладки и выбирай то, что цепляет именно тебя — перепробовать остальное успеешь позже.</p>
+        </header>
+
+        <div class="direction reveal">
+          <div class="dir-tabs" role="tablist" aria-label="Направления игры" data-i18n-attr="aria-label:directions.tabsAria">
+            <button class="dir-tab is-active" id="tab-ground" type="button" role="tab" aria-selected="true" aria-controls="panel-ground" data-dir="ground">
+              <span class="dir-tab__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M2.5 14.5h19l-1.4 4.2H3.9L2.5 14.5Z"/><path d="M6.8 14.5v-4h8l2.4 2.4h2.3"/><path d="M10.6 10.5V8.2h7v2.3"/><circle cx="7.6" cy="16.6" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/><circle cx="16.4" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="dir-tab__text">
+                <strong data-i18n="directions.ground.tabTitle">Наземная техника</strong>
+                <small data-i18n="directions.ground.tabSub">Танки, САУ, зенитки</small>
+              </span>
+            </button>
+
+            <button class="dir-tab" id="tab-air" type="button" role="tab" aria-selected="false" aria-controls="panel-air" data-dir="air" tabindex="-1">
+              <span class="dir-tab__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></svg>
+              </span>
+              <span class="dir-tab__text">
+                <strong data-i18n="directions.air.tabTitle">Авиация</strong>
+                <small data-i18n="directions.air.tabSub">Истребители и штурмовики</small>
+              </span>
+            </button>
+
+            <button class="dir-tab" id="tab-naval" type="button" role="tab" aria-selected="false" aria-controls="panel-naval" data-dir="naval" tabindex="-1">
+              <span class="dir-tab__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.6"/><path d="M12 21V7.6"/><path d="M5 12H2.5a9.5 9.5 0 0 0 19 0H19"/><path d="M8 12h8"/></svg>
+              </span>
+              <span class="dir-tab__text">
+                <strong data-i18n="directions.naval.tabTitle">Флот</strong>
+                <small data-i18n="directions.naval.tabSub">Катера, эсминцы, линкоры</small>
+              </span>
+            </button>
+          </div>
+
+          <div class="dir-panels">
+            <!-- Наземная техника -->
+            <div class="dir-panel is-active" id="panel-ground" role="tabpanel" aria-labelledby="tab-ground" data-dir="ground">
+              <div class="dir-panel__media">
+                <img src="assets/images/direction-ground.jpg" alt="Танк едет по каменистой земле на фоне гор и тумана" width="1440" height="1080" loading="lazy" decoding="async" data-i18n-attr="alt:directions.ground.imgAlt">
+                <div class="dir-panel__shade" aria-hidden="true"></div>
+                <span class="dir-panel__chip" data-i18n="directions.ground.chip">Старт: низкий порог</span>
+                <p class="dir-panel__caption" data-i18n="directions.ground.caption">Угол. Укрытие. Терпение.</p>
+              </div>
+              <div class="dir-panel__body">
+                <span class="kicker kicker--plain" data-i18n="directions.ground.kicker">Классика жанра</span>
+                <h3 class="dir-panel__title" data-i18n="directions.ground.title">Танки: понятный старт и быстрый прогресс</h3>
+                <p class="dir-panel__desc" data-i18n="directions.ground.desc">Наземные бои — самый популярный способ войти в игру. Здесь больше всего техники, понятная цель — захват точек и уничтожение противника, а ошибки на низких рангах почти ничего не стоят.</p>
+                <ul class="ticks">
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.ground.tick1">Начни с резервов I ранга и одной нации: СССР или США.</span>
+                  </li>
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.ground.tick2">Держись укрытий и не выезжай на открытое поле в одиночку.</span>
+                  </li>
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.ground.tick3">Сначала открой ремкомплект и огнетушитель — потом думай о новой технике.</span>
+                  </li>
+                </ul>
+                <div class="metrics" role="group" aria-label="Характеристики направления" data-i18n-attr="aria-label:directions.metricsAria">
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.barrier">Порог входа</span><strong data-i18n="directions.ground.m1">Низкий</strong></div>
+                    <div class="bar"><span style="--v: 30%"></span></div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.tempo">Динамика</span><strong data-i18n="directions.ground.m2">Средняя</strong></div>
+                    <div class="bar"><span style="--v: 62%"></span></div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.tactics">Тактика</span><strong data-i18n="directions.ground.m3">Решает позиция</strong></div>
+                    <div class="bar"><span style="--v: 84%"></span></div>
+                  </div>
+                </div>
+                <div class="dir-panel__footer">
+                  <div class="nation">
+                    <span data-i18n="directions.nationLabel">Стартовая нация</span>
+                    <strong data-i18n="directions.ground.nation">СССР или США</strong>
+                  </div>
+                  <a class="btn btn--outline" href="#checklist">
+                    <span data-i18n="directions.cta">Собрать первый сетап</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Авиация -->
+            <div class="dir-panel" id="panel-air" role="tabpanel" aria-labelledby="tab-air" data-dir="air" hidden>
+              <div class="dir-panel__media">
+                <img src="assets/images/direction-air.jpg" alt="Звено истребителей летит над горами на закате" width="1440" height="1080" loading="lazy" decoding="async" data-i18n-attr="alt:directions.air.imgAlt">
+                <div class="dir-panel__shade" aria-hidden="true"></div>
+                <span class="dir-panel__chip" data-i18n="directions.air.chip">Старт: средний порог</span>
+                <p class="dir-panel__caption" data-i18n="directions.air.caption">Высота. Скорость. Угол атаки.</p>
+              </div>
+              <div class="dir-panel__body">
+                <span class="kicker kicker--plain" data-i18n="directions.air.kicker">Если хочется скорости</span>
+                <h3 class="dir-panel__title" data-i18n="directions.air.title">Авиация: почувствуй скорость и высоту</h3>
+                <p class="dir-panel__desc" data-i18n="directions.air.desc">Самолёты прощают меньше ошибок, зато дают самые зрелищные бои. Начни с аркадных боёв: там проще прицелиться, а маркеры помогают не потерять противника.</p>
+                <ul class="ticks">
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.air.tick1">Первые вылеты — на резервах: не спеши покупать премиум-самолёты.</span>
+                  </li>
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.air.tick2">Следи за высотой и скоростью: самолёт без энергии — лёгкая цель.</span>
+                  </li>
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.air.tick3">В Аркаде учись стрелять, в РБ — читать ситуацию и беречь самолёт.</span>
+                  </li>
+                </ul>
+                <div class="metrics" role="group" aria-label="Характеристики направления" data-i18n-attr="aria-label:directions.metricsAria">
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.barrier">Порог входа</span><strong data-i18n="directions.air.m1">Средний</strong></div>
+                    <div class="bar"><span style="--v: 56%"></span></div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.tempo">Динамика</span><strong data-i18n="directions.air.m2">Высокая</strong></div>
+                    <div class="bar"><span style="--v: 92%"></span></div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.tactics">Тактика</span><strong data-i18n="directions.air.m3">Решает высота</strong></div>
+                    <div class="bar"><span style="--v: 76%"></span></div>
+                  </div>
+                </div>
+                <div class="dir-panel__footer">
+                  <div class="nation">
+                    <span data-i18n="directions.nationLabel">Стартовая нация</span>
+                    <strong data-i18n="directions.air.nation">СССР, США или Германия</strong>
+                  </div>
+                  <a class="btn btn--outline" href="#checklist">
+                    <span data-i18n="directions.cta">Собрать первый сетап</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Флот -->
+            <div class="dir-panel" id="panel-naval" role="tabpanel" aria-labelledby="tab-naval" data-dir="naval" hidden>
+              <div class="dir-panel__media">
+                <img src="assets/images/direction-naval.jpg" alt="Линейный корабль идёт сквозь штормовое море" width="1440" height="1080" loading="lazy" decoding="async" data-i18n-attr="alt:directions.naval.imgAlt">
+                <div class="dir-panel__shade" aria-hidden="true"></div>
+                <span class="dir-panel__chip" data-i18n="directions.naval.chip">Старт: средний порог</span>
+                <p class="dir-panel__caption" data-i18n="directions.naval.caption">Курс. Дистанция. Залп.</p>
+              </div>
+              <div class="dir-panel__body">
+                <span class="kicker kicker--plain" data-i18n="directions.naval.kicker">Для тех, кто любит масштаб</span>
+                <h3 class="dir-panel__title" data-i18n="directions.naval.title">Флот: большой бой в спокойном темпе</h3>
+                <p class="dir-panel__desc" data-i18n="directions.naval.desc">Эсминцы, крейсеры и линкоры играются иначе: здесь важнее курс, дистанция и терпение. Зато залп главного калибра по цели на другом конце карты запоминается надолго.</p>
+                <ul class="ticks">
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.naval.tick1">Начни с малых кораблей и эсминцев I–II ранга.</span>
+                  </li>
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.naval.tick2">Следи за курсом: борт под прямым углом — самый уязвимый.</span>
+                  </li>
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                    <span data-i18n="directions.naval.tick3">Не трать снаряды по далёким целям впустую — учись читать дистанцию.</span>
+                  </li>
+                </ul>
+                <div class="metrics" role="group" aria-label="Характеристики направления" data-i18n-attr="aria-label:directions.metricsAria">
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.barrier">Порог входа</span><strong data-i18n="directions.naval.m1">Средний</strong></div>
+                    <div class="bar"><span style="--v: 50%"></span></div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.tempo">Динамика</span><strong data-i18n="directions.naval.m2">Спокойная</strong></div>
+                    <div class="bar"><span style="--v: 40%"></span></div>
+                  </div>
+                  <div class="metric">
+                    <div class="metric__top"><span data-i18n="directions.metric.tactics">Тактика</span><strong data-i18n="directions.naval.m3">Решает курс</strong></div>
+                    <div class="bar"><span style="--v: 86%"></span></div>
+                  </div>
+                </div>
+                <div class="dir-panel__footer">
+                  <div class="nation">
+                    <span data-i18n="directions.nationLabel">Стартовая нация</span>
+                    <strong data-i18n="directions.naval.nation">США, СССР или Япония</strong>
+                  </div>
+                  <a class="btn btn--outline" href="#checklist">
+                    <span data-i18n="directions.cta">Собрать первый сетап</span>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEPS ================= -->
+    <section class="section" id="steps" aria-labelledby="steps-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="kicker" data-i18n-html="steps.kicker"><b>02</b> План</span>
+            <h2 class="section-title" id="steps-title" data-i18n-html="steps.titleHtml">Пять шагов до <span class="accent">первого боя</span></h2>
+          </div>
+          <p class="section-sub" data-i18n="steps.sub">Не нужно учить всё сразу. Пройди этот короткий маршрут — и первый выезд или вылет перестанет быть стрессом.</p>
+        </header>
+
+        <ol class="steps-grid">
+          <li class="step-card reveal" style="--reveal-delay: .02s">
+            <details class="step-card__details" data-step-details>
+              <summary class="step-card__summary">
+                <span class="step-card__top">
+                  <span class="step-card__num">01</span>
+                  <span class="step-card__meta">
+                    <span class="step-card__time" data-i18n="steps.s1.time">15 минут</span>
+                    <span class="step-card__toggle" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V17c3 2 9 2 12 0v-4.5"/><path d="M22 10v6"/></svg>
+                </span>
+                <h3 data-i18n="steps.s1.title">Пройди обучение</h3>
+                <span class="step-card__short" data-i18n="steps.s1.short">Не пропускай тренировочные миссии: они объясняют прицел, ремонт и управление лучше любого гайда.</span>
+              </summary>
+              <div class="step-card__more">
+                <p class="step-card__detail" data-i18n="steps.s1.detail">Тренировочные миссии и пробный выезд в ангаре показывают, как целиться, ремонтироваться и тушить пожар. Там никто не мешает и не отнимает ресурсы, а забытую механику можно повторить в любой момент. Эти 15 минут экономят часы в первых боях.</p>
+                <div class="step-card__foot">
+                  <button class="step-card__close" type="button" data-step-close>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    <span data-i18n="steps.collapse">Свернуть</span>
+                  </button>
+                  <span class="step-card__hint" data-i18n-html="steps.hint"><kbd>Esc</kbd> — закрыть</span>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li class="step-card reveal" style="--reveal-delay: .08s">
+            <details class="step-card__details" data-step-details>
+              <summary class="step-card__summary">
+                <span class="step-card__top">
+                  <span class="step-card__num">02</span>
+                  <span class="step-card__meta">
+                    <span class="step-card__time" data-i18n="steps.s2.time">1 ветка</span>
+                    <span class="step-card__toggle" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M5 22V4"/><path d="M5 4h12l-2.2 4L17 12H5"/></svg>
+                </span>
+                <h3 data-i18n="steps.s2.title">Выбери одну нацию</h3>
+                <span class="step-card__short" data-i18n="steps.s2.short">Не распыляйся на всё сразу. Возьми США, СССР или Германию и иди по одной ветке — так прогресс идёт быстрее.</span>
+              </summary>
+              <div class="step-card__more">
+                <p class="step-card__detail" data-i18n="steps.s2.detail">Для старта проще всего США, СССР или Германия: у них понятные ветки и много техники. Выбери одну ветку и двигайся по ней, а не покупай всё подряд. Перед покупкой машины повыше прокатись на ней в пробном выезде.</p>
+                <div class="step-card__foot">
+                  <button class="step-card__close" type="button" data-step-close>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    <span data-i18n="steps.collapse">Свернуть</span>
+                  </button>
+                  <span class="step-card__hint" data-i18n-html="steps.hint"><kbd>Esc</kbd> — закрыть</span>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li class="step-card reveal" style="--reveal-delay: .14s">
+            <details class="step-card__details" data-step-details>
+              <summary class="step-card__summary">
+                <span class="step-card__top">
+                  <span class="step-card__num">03</span>
+                  <span class="step-card__meta">
+                    <span class="step-card__time" data-i18n="steps.s3.time">5 минут</span>
+                    <span class="step-card__toggle" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h9M18 6h2M4 12h2M11 12h9M4 18h6M15 18h5"/><circle cx="15.5" cy="6" r="2.2"/><circle cx="8.5" cy="12" r="2.2"/><circle cx="12.5" cy="18" r="2.2"/></svg>
+                </span>
+                <h3 data-i18n="steps.s3.title">Настрой управление</h3>
+                <span class="step-card__short" data-i18n="steps.s3.short">Чувствительность прицела, ремонт, огнетушитель и обзор должны быть под рукой — проверь клавиши до боя.</span>
+              </summary>
+              <div class="step-card__more">
+                <p class="step-card__detail" data-i18n="steps.s3.detail">Проверь, что ремонт, огнетушитель, обзор и прицел не требуют неудобных комбинаций: ремонт по умолчанию — удержание F. Если кнопка неудобна, переназначь её под себя. Чувствительность прицела подбери так, чтобы башня не «плавала».</p>
+                <div class="step-card__foot">
+                  <button class="step-card__close" type="button" data-step-close>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    <span data-i18n="steps.collapse">Свернуть</span>
+                  </button>
+                  <span class="step-card__hint" data-i18n-html="steps.hint"><kbd>Esc</kbd> — закрыть</span>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li class="step-card reveal" style="--reveal-delay: .2s">
+            <details class="step-card__details" data-step-details>
+              <summary class="step-card__summary">
+                <span class="step-card__top">
+                  <span class="step-card__num">04</span>
+                  <span class="step-card__meta">
+                    <span class="step-card__time" data-i18n="steps.s4.time">I ранг</span>
+                    <span class="step-card__toggle" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <h3 data-i18n="steps.s4.title">Играй от резервов</h3>
+                <span class="step-card__short" data-i18n="steps.s4.short">Первые бои — на бесплатной технике I ранга. Она прощает ошибки и не опустошает кошелёк.</span>
+              </summary>
+              <div class="step-card__more">
+                <p class="step-card__detail" data-i18n="steps.s4.detail">Резервы — бесплатная техника I ранга: на них не тратишь серебряные львы на покупку, а ремонт стоит дёшево. Бои на низких БР спокойнее, а ошибки прощают больше. Не спеши покупать технику повыше, пока не научился прятаться и читать карту.</p>
+                <div class="step-card__foot">
+                  <button class="step-card__close" type="button" data-step-close>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    <span data-i18n="steps.collapse">Свернуть</span>
+                  </button>
+                  <span class="step-card__hint" data-i18n-html="steps.hint"><kbd>Esc</kbd> — закрыть</span>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li class="step-card reveal" style="--reveal-delay: .26s">
+            <details class="step-card__details" data-step-details>
+              <summary class="step-card__summary">
+                <span class="step-card__top">
+                  <span class="step-card__num">05</span>
+                  <span class="step-card__meta">
+                    <span class="step-card__time" data-i18n="steps.s5.time">после боя</span>
+                    <span class="step-card__toggle" aria-hidden="true">
+                      <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                    </span>
+                  </span>
+                </span>
+                <span class="step-card__icon" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                </span>
+                <h3 data-i18n="steps.s5.title">Разбери один бой</h3>
+                <span class="step-card__short" data-i18n="steps.s5.short">Посмотри повтор: где тебя заметили и куда ты стрелял? Один честный разбор стоит десяти боёв вслепую.</span>
+              </summary>
+              <div class="step-card__more">
+                <p class="step-card__detail" data-i18n="steps.s5.detail">После боя открой повтор и найди один момент, который решил исход: где тебя заметили, куда ты стрелял, почему оказался на открытом месте. Возьми одну ошибку и следи за ней в следующем бою. Один честный разбор полезнее десяти боёв на автопилоте.</p>
+                <div class="step-card__foot">
+                  <button class="step-card__close" type="button" data-step-close>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    <span data-i18n="steps.collapse">Свернуть</span>
+                  </button>
+                  <span class="step-card__hint" data-i18n-html="steps.hint"><kbd>Esc</kbd> — закрыть</span>
+                </div>
+              </div>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= BASICS ================= -->
+    <section class="section" id="basics" aria-labelledby="basics-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="kicker" data-i18n-html="basics.kicker"><b>03</b> Шпаргалка</span>
+            <h2 class="section-title" id="basics-title" data-i18n-html="basics.titleHtml">Главное, что нужно знать <span class="accent">в бою</span></h2>
+          </div>
+          <p class="section-sub" data-i18n="basics.sub">Броня, снаряды, экипаж и экономика — коротко и без занудства. Этого хватит, чтобы не чувствовать себя потерянным в первых боях.</p>
+        </header>
+
+        <div class="basics-grid">
+          <article class="bento bento--armor reveal">
+            <div class="bento__copy">
+              <span class="bento__tag" data-i18n="basics.armor.tag">Броня</span>
+              <h3 data-i18n="basics.armor.title">Угол важнее толщины</h3>
+              <p data-i18n="basics.armor.text">Прямой угол — подарок для чужого снаряда. Разверни корпус «ромбом» или спрячь его за укрытием: приведённая броня вырастет, а шанс пробития упадёт.</p>
+              <div class="chips">
+                <span class="chip" data-i18n="basics.armor.chip1">не показывай борт</span>
+                <span class="chip" data-i18n="basics.armor.chip2">играй от укрытий</span>
+              </div>
+              <a class="btn btn--outline btn--sm bento__cta" href="armor-sim.html">
+                <svg class="icon bento__cta-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l11-7L7 5Z"/></svg>
+                <span data-i18n="basics.armor.cta">Проверить в «Броня-сим»</span>
+              </a>
+            </div>
+            <figure class="armor-photo">
+              <img src="assets/images/tank-abrams.jpg" alt="Танк M1A1 Abrams на фоне пустыни, вид спереди, два члена экипажа в люках" width="800" height="749" loading="lazy" decoding="async" data-i18n-attr="alt:basics.armor.photoAlt">
+              <span class="armor-photo__badge" aria-hidden="true">35–45°</span>
+              <figcaption data-i18n="basics.armor.photoCaption">M1A1 Abrams · вид спереди</figcaption>
+            </figure>
+          </article>
+
+          <article class="bento bento--ammo reveal" style="--reveal-delay: .08s">
+            <div class="bento__head">
+              <span class="bento__tag" data-i18n="basics.ammo.tag">Снаряды</span>
+              <h3 data-i18n="basics.ammo.title">Чем стрелять?</h3>
+            </div>
+            <div class="ammo-chips" role="group" aria-label="Типы снарядов" data-i18n-attr="aria-label:basics.ammo.chipsAria">
+              <button class="ammo-chip is-active" type="button" aria-pressed="true" aria-controls="ammo-panel-ap" data-ammo="ap">
+                <strong data-i18n="basics.ammo.ap.chipStrong">ББ</strong><span data-i18n="basics.ammo.ap.chipSub">бронебойный</span>
+              </button>
+              <button class="ammo-chip" type="button" aria-pressed="false" aria-controls="ammo-panel-apds" data-ammo="apds">
+                <strong data-i18n="basics.ammo.apds.chipStrong">БП</strong><span data-i18n="basics.ammo.apds.chipSub">подкалиберный</span>
+              </button>
+              <button class="ammo-chip" type="button" aria-pressed="false" aria-controls="ammo-panel-he" data-ammo="he">
+                <strong data-i18n="basics.ammo.he.chipStrong">ОФ / КС</strong><span data-i18n="basics.ammo.he.chipSub">фугас / кумулятив</span>
+              </button>
+            </div>
+            <div class="ammo-results">
+              <div class="ammo-panel is-active" id="ammo-panel-ap" data-ammo-panel="ap">
+                <span class="ammo-panel__badge" aria-hidden="true" data-i18n="basics.ammo.ap.badge">ББ</span>
+                <div>
+                  <h4 data-i18n="basics.ammo.ap.title">Универсальный выбор по умолчанию</h4>
+                  <p data-i18n="basics.ammo.ap.text">Хороший бронебойный снаряд решает большинство задач новичка. Смотри на пробитие и урон в карточке снаряда в ангаре.</p>
+                  <p class="ammo-panel__tip" data-i18n-html="basics.ammo.ap.tip"><b>Совет:</b> целься в борта, башню и люки, а не в лоб.</p>
+                </div>
+              </div>
+              <div class="ammo-panel" id="ammo-panel-apds" data-ammo-panel="apds" hidden>
+                <span class="ammo-panel__badge" aria-hidden="true" data-i18n="basics.ammo.apds.badge">БП</span>
+                <div>
+                  <h4 data-i18n="basics.ammo.apds.title">Больше пробития — меньше урона</h4>
+                  <p data-i18n="basics.ammo.apds.text">Подкалиберный снаряд пригодится против хорошо бронированных целей. После пробития урона часто меньше, поэтому целься в модули и экипаж.</p>
+                  <p class="ammo-panel__tip" data-i18n-html="basics.ammo.apds.tip"><b>Совет:</b> возьми 2–3 таких снаряда, а не весь боекомплект.</p>
+                </div>
+              </div>
+              <div class="ammo-panel" id="ammo-panel-he" data-ammo-panel="he" hidden>
+                <span class="ammo-panel__badge" aria-hidden="true" data-i18n="basics.ammo.he.badge">ОФ</span>
+                <div>
+                  <h4 data-i18n="basics.ammo.he.title">По лёгким целям и открытым рубкам</h4>
+                  <p data-i18n="basics.ammo.he.text">Фугас отлично работает по лёгкой технике и открытым рубкам. Кумулятивный (КС) пробивает броню без экранов, но боится наклона, сеток и экранированных целей.</p>
+                  <p class="ammo-panel__tip" data-i18n-html="basics.ammo.he.tip"><b>Совет:</b> не стреляй кумулятивом по экранированным целям.</p>
+                </div>
+              </div>
+            </div>
+            <p class="bento__note" data-i18n="basics.ammo.note">Названия и характеристики снарядов различаются у разных наций — всегда проверяй карточку в ангаре.</p>
+          </article>
+
+          <article class="bento bento--small reveal">
+            <div class="bento__small-top">
+              <span class="bento__tag" data-i18n="basics.crew.tag">Экипаж</span>
+              <span class="bento__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </span>
+            </div>
+            <h3 data-i18n="basics.crew.title">Экипаж важнее брони</h3>
+            <p data-i18n="basics.crew.text">Перезарядка, наводка и выживаемость — в первую очередь. Хороший экипаж часто полезнее лишнего миллиметра брони.</p>
+          </article>
+
+          <article class="bento bento--small reveal" style="--reveal-delay: .07s">
+            <div class="bento__small-top">
+              <span class="bento__tag" data-i18n="basics.economy.tag">Экономика</span>
+              <span class="bento__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
+              </span>
+            </div>
+            <h3 data-i18n="basics.economy.title">Серебро любит расчёт</h3>
+            <p data-i18n="basics.economy.text">Не покупай всё подряд и не гоняйся за премиумом в первый день. Резервы дёшевы в ремонте, а премиум лишь ускоряет прокачку.</p>
+          </article>
+
+          <article class="bento bento--small reveal" style="--reveal-delay: .14s">
+            <div class="bento__small-top">
+              <span class="bento__tag" data-i18n="basics.position.tag">Позиция</span>
+              <span class="bento__icon" aria-hidden="true">
+                <svg class="icon" viewBox="0 0 24 24"><path d="M3 6 9 3l6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></svg>
+              </span>
+            </div>
+            <h3 data-i18n="basics.position.title">Миникарта — второй прицел</h3>
+            <p data-i18n="basics.position.text">Смотри, откуда едут союзники и где пропал враг. Одинокие поездки в центр карты обычно заканчиваются в ангаре.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CHECKLIST ================= -->
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <div class="container">
+        <div class="checklist-panel reveal">
+          <div class="checklist-panel__intro">
+            <span class="kicker" data-i18n-html="checklist.kicker"><b>04</b> Чек-лист</span>
+            <h2 class="section-title" id="checklist-title" data-i18n-html="checklist.titleHtml">Первый бой — <span class="accent">по шагам</span></h2>
+            <p class="section-sub" data-i18n="checklist.sub">Отмечай пункты по мере выполнения. Прогресс сохраняется в браузере — можно спокойно вернуться к списку позже.</p>
+
+            <div class="checklist-progress">
+              <div class="checklist-progress__top">
+                <span data-i18n="checklist.progressLabel">Твой прогресс</span>
+                <strong><span data-progress-done>0</span> / <span data-progress-total>8</span></strong>
+              </div>
+              <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-label="Пройдено шагов чек-листа" data-progressbar data-i18n-attr="aria-label:checklist.barAria">
+                <span data-progress-fill></span>
+              </div>
+              <p class="checklist-progress__hint" data-checklist-hint data-i18n="checklist.hint.empty">Начни с любого пункта — лучше с первого.</p>
+            </div>
+
+            <div class="checklist-panel__actions">
+              <button class="btn btn--primary" type="button" id="download-checklist">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+                <span data-i18n="checklist.download">Скачать чек-лист</span>
+              </button>
+              <button class="btn btn--text" type="button" id="reset-checklist" disabled>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                <span data-i18n="checklist.reset">Сбросить</span>
+              </button>
+            </div>
+
+            <div class="checklist-panel__decor" aria-hidden="true">
+              <svg viewBox="0 0 200 200" focusable="false">
+                <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-dasharray="4 8"/>
+                <circle cx="100" cy="100" r="52" fill="none" stroke="currentColor" stroke-opacity=".35"/>
+                <circle cx="100" cy="100" r="20" fill="none" stroke="currentColor" stroke-opacity=".5"/>
+                <path d="M100 8v34M100 158v34M8 100h34M158 100h34" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/>
+                <circle cx="100" cy="100" r="4" fill="currentColor"/>
+              </svg>
+            </div>
+          </div>
+
+          <ol class="checklist-list" aria-labelledby="checklist-title">
+            <li class="task" data-task="1">
+              <label class="task__label">
+                <input class="task__input" type="checkbox" data-step="1">
+                <span class="task__box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span class="task__text">
+                  <strong data-i18n="checklist.t1.title">Пройди обучение</strong>
+                  <small data-i18n="checklist.t1.note">15 минут, которые сэкономят часы.</small>
+                </span>
+              </label>
+            </li>
+            <li class="task" data-task="2">
+              <label class="task__label">
+                <input class="task__input" type="checkbox" data-step="2">
+                <span class="task__box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span class="task__text">
+                  <strong data-i18n="checklist.t2.title">Определись с нацией и веткой</strong>
+                  <small data-i18n="checklist.t2.note">Одна цель вместо десяти — прогресс заметно быстрее.</small>
+                </span>
+              </label>
+            </li>
+            <li class="task" data-task="3">
+              <label class="task__label">
+                <input class="task__input" type="checkbox" data-step="3">
+                <span class="task__box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span class="task__text">
+                  <strong data-i18n="checklist.t3.title">Настрой управление под себя</strong>
+                  <small data-i18n="checklist.t3.note">Прицел, ремонт, огнетушитель и обзор — на удобных клавишах.</small>
+                </span>
+              </label>
+            </li>
+            <li class="task" data-task="4">
+              <label class="task__label">
+                <input class="task__input" type="checkbox" data-step="4">
+                <span class="task__box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span class="task__text">
+                  <strong data-i18n="checklist.t4.title">Собери сетап из техники близкого БР</strong>
+                  <small data-i18n="checklist.t4.note">2–3 машины, чтобы не выпадать из боя и не встречать технику выше себя.</small>
+                </span>
+              </label>
+            </li>
+            <li class="task" data-task="5">
+              <label class="task__label">
+                <input class="task__input" type="checkbox" data-step="5">
+                <span class="task__box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span class="task__text">
+                  <strong data-i18n="checklist.t5.title">Проверь снаряды и ремкомплект</strong>
+                  <small data-i18n="checklist.t5.note">ББ — по умолчанию, ремкомплект и огнетушитель — в приоритете прокачки.</small>
+                </span>
+              </label>
+            </li>
+            <li class="task" data-task="6">
+              <label class="task__label">
+                <input class="task__input" type="checkbox" data-step="6">
+                <span class="task__box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span class="task__text">
+                  <strong data-i18n="checklist.t6.title">Сыграй 3 спокойных боя</strong>
+                  <small data-i18n="checklist.t6.note">Без цели «нагнуть всех». Сначала привыкни к прицелу и карте.</small>
+                </span>
+              </label>
+            </li>
+            <li class="task" data-task="7">
+              <label class="task__label">
+                <input class="task__input" type="checkbox" data-step="7">
+                <span class="task__box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span class="task__text">
+                  <strong data-i18n="checklist.t7.title">Посмотри повтор одного боя</strong>
+                  <small data-i18n="checklist.t7.note">Найди одну ошибку — и в следующем бою её не повтори.</small>
+                </span>
+              </label>
+            </li>
+            <li class="task" data-task="8">
+              <label class="task__label">
+                <input class="task__input" type="checkbox" data-step="8">
+                <span class="task__box" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+                </span>
+                <span class="task__text">
+                  <strong data-i18n="checklist.t8.title">Не покупай премиум-технику сразу</strong>
+                  <small data-i18n="checklist.t8.note">Сначала пойми, нравится ли направление. Премиум никуда не убежит.</small>
+                </span>
+              </label>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GLOSSARY ================= -->
+    <section class="section" id="glossary" aria-labelledby="glossary-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <div>
+            <span class="kicker" data-i18n-html="glossary.kicker"><b>05</b> Словарь</span>
+            <h2 class="section-title" id="glossary-title" data-i18n-html="glossary.titleHtml">Сленг, который звучит <span class="accent">на каждом шагу</span></h2>
+          </div>
+          <p class="section-sub" data-i18n="glossary.sub">Короткие расшифровки без википедии. Начни вводить слово — список сам отфильтруется.</p>
+        </header>
+
+        <div class="glossary-toolbar reveal">
+          <label class="search" for="glossary-search">
+            <span class="sr-only" data-i18n="glossary.searchSr">Поиск по словарю</span>
+            <svg class="icon search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="search__input" id="glossary-search" type="search" placeholder="Найти термин: БР, ромб, снаряд…" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:glossary.placeholder">
+            <button class="search__clear" id="glossary-clear" type="button" aria-label="Очистить поиск" hidden data-i18n-attr="aria-label:glossary.clearAria">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </label>
+          <span class="glossary-count" data-glossary-count aria-live="polite">10 терминов</span>
+        </div>
+
+        <div class="glossary-grid" id="glossary-grid">
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.br.term">БР</h3>
+              <span class="term__full" data-i18n="glossary.terms.br.full">Боевой рейтинг</span>
+            </div>
+            <p data-i18n="glossary.terms.br.text">Число у техники, по которому подбираются противники. Чем выше БР, тем серьёзнее соперники и требовательнее бой.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.modes.term">АБ / РБ / СБ</h3>
+              <span class="term__full" data-i18n="glossary.terms.modes.full">Режимы боя</span>
+            </div>
+            <p data-i18n="glossary.terms.modes.text">Аркадный, реалистичный и симуляторный. В Аркаде проще механика и быстрее бои, в РБ больше тактики, в СБ — самый суровый контроль.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.ammo.term">ББ / БП / ОФ / КС</h3>
+              <span class="term__full" data-i18n="glossary.terms.ammo.full">Типы снарядов</span>
+            </div>
+            <p data-i18n="glossary.terms.ammo.text">Бронебойный, подкалиберный, осколочно-фугасный и кумулятивный. Проверяй, какой снаряд выбран, ещё до начала боя.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.angling.term">Ромб</h3>
+              <span class="term__full" data-i18n="glossary.terms.angling.full">Постановка корпуса</span>
+            </div>
+            <p data-i18n="glossary.terms.angling.text">Разворот корпуса под углом к противнику. Увеличивает приведённую броню и шанс рикошета — но не разворачивайся слишком сильно, иначе покажешь борт.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.depression.term">УВН</h3>
+              <span class="term__full" data-i18n="glossary.terms.depression.full">Углы вертикальной наводки</span>
+            </div>
+            <p data-i18n="glossary.terms.depression.text">Насколько низко или высоко орудие может опуститься и подняться. Из-за плохих УВН танк не всегда может выстрелить с гребня вниз.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.lineup.term">Сетап</h3>
+              <span class="term__full" data-i18n="glossary.terms.lineup.full">Набор техники</span>
+            </div>
+            <p data-i18n="glossary.terms.lineup.text">Техника, выставленная в слоты экипажа на бой. Собирай машины близкого БР, чтобы не оказаться в роли мальчика для битья.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.reserve.term">Резерв</h3>
+              <span class="term__full" data-i18n="glossary.terms.reserve.full">Базовая техника</span>
+            </div>
+            <p data-i18n="glossary.terms.reserve.text">Бесплатные машины первого ранга. Хороший старт и способ понять механику без лишних трат.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.repair.term">Ремкомплект и огнетушитель</h3>
+              <span class="term__full" data-i18n="glossary.terms.repair.full">Модули выживания</span>
+            </div>
+            <p data-i18n="glossary.terms.repair.text">Позволяют чинить технику и тушить пожар прямо в бою. Ставь их в приоритет при прокачке — они спасают чаще, чем новое орудие.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.currency.term">Львы и орлы</h3>
+              <span class="term__full" data-i18n="glossary.terms.currency.full">Серебряные и золотые</span>
+            </div>
+            <p data-i18n="glossary.terms.currency.text">Серебряные львы — основная валюта для ремонта и покупок. Золотые орлы — премиум-валюта; новичку она не обязательна.</p>
+          </article>
+          <article class="term">
+            <div class="term__head">
+              <h3 data-i18n="glossary.terms.rp.term">ОИ</h3>
+              <span class="term__full" data-i18n="glossary.terms.rp.full">Очки исследований</span>
+            </div>
+            <p data-i18n="glossary.terms.rp.text">Открывают новую технику. Исследуй одну машину за раз, чтобы быстрее добраться до цели, а не топтаться на месте.</p>
+          </article>
+        </div>
+
+        <div class="glossary-empty" id="glossary-empty" hidden>
+          <span class="glossary-empty__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
+          </span>
+          <h3 data-i18n="glossary.emptyTitle">Ничего не найдено</h3>
+          <p data-i18n="glossary.emptyText">Попробуй другое слово — например, «БР», «ромб» или «снаряд».</p>
+          <button class="btn btn--ghost btn--sm" type="button" id="glossary-reset" data-i18n="glossary.reset">Сбросить поиск</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CLOSING ================= -->
+    <section class="closing container" id="closing" aria-labelledby="closing-title">
+      <div class="closing__inner reveal">
+        <img class="closing__img" src="assets/images/quote-tanks.jpg" alt="Тяжёлые танки ведут огонь в грозовом небе" width="1520" height="820" loading="lazy" decoding="async" data-i18n-attr="alt:closing.imgAlt">
+        <div class="closing__shade" aria-hidden="true"></div>
+        <div class="closing__content">
+          <span class="kicker" data-i18n-html="closing.kicker"><b>06</b> Главное правило</span>
+          <h2 id="closing-title" data-i18n-html="closing.titleHtml">Сначала выживи —<br><span class="accent">потом стреляй.</span></h2>
+          <p data-i18n="closing.text">Опыт в War Thunder растёт не от количества боёв, а от количества выводов после них. Один бой — один вывод.</p>
+          <div class="closing__actions">
+            <a class="btn btn--primary btn--lg" href="#checklist">
+              <span data-i18n="closing.ctaChecklist">Открыть чек-лист</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="#top">
+              <span data-i18n="closing.ctaUp">Наверх</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a class="logo" href="#top" aria-label="WT Старт — наверх" data-i18n-attr="aria-label:common.logoTopAria">
+            <span class="logo__mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" focusable="false">
+                <defs>
+                  <linearGradient id="logo-grad-footer" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ff7a4f"/>
+                    <stop offset="1" stop-color="#e33f2b"/>
+                  </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="10" fill="url(#logo-grad-footer)"/>
+                <path d="M20 6.5 33.5 32.5h-8L20 22.2l-5.5 10.3h-8L20 6.5Z" fill="#fff"/>
+              </svg>
+            </span>
+            <span class="logo__text">
+              <span class="logo__title">WT <b data-i18n="common.logoB">Старт</b></span>
+              <span class="logo__sub" data-i18n="common.logoSub">гид новичка</span>
+            </span>
+          </a>
+          <p data-i18n="index.footer.brand">Короткий и честный гид для тех, кто делает первые шаги в War Thunder. Без воды, сложных терминов и советов «просто купи премиум».</p>
+        </div>
+
+        <nav class="footer__col" aria-label="Разделы сайта" data-i18n-attr="aria-label:common.footer.nav">
+          <h3 data-i18n="common.footer.sections">Разделы</h3>
+          <a href="#directions" data-i18n="common.nav.directions">Направления</a>
+          <a href="#steps" data-i18n="common.footer.steps">5 шагов до боя</a>
+          <a href="#basics" data-i18n="common.nav.basics">Шпаргалка</a>
+          <a href="#checklist" data-i18n="common.nav.checklist">Чек-лист</a>
+          <a href="#glossary" data-i18n="common.nav.glossary">Словарь</a>
+          <a href="armor-sim.html" data-i18n="common.footer.game">Броня-сим — игра</a>
+        </nav>
+
+        <div class="footer__col">
+          <h3 data-i18n="common.footer.links">Полезные ссылки</h3>
+          <a href="https://warthunder.com/ru" target="_blank" rel="noopener noreferrer"><span data-i18n="common.footer.official">Официальный сайт</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://wiki.warthunder.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="common.footer.wiki">War Thunder Wiki</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://warthunder.com/ru/news" target="_blank" rel="noopener noreferrer"><span data-i18n="common.footer.news">Новости и обновления</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://store.steampowered.com/app/5159810/ArmorSim/" target="_blank" rel="noopener noreferrer"><span data-i18n="common.footer.armorSim">ArmorSim в Steam — первоисточник идеи</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p data-i18n="index.footer.bottom">© 2026 WT Старт. Неофициальный фан-сайт, не связан с Gaijin Entertainment. War Thunder — товарный знак Gaijin Entertainment. Иллюстрации взяты из официальных материалов игры и принадлежат их правообладателям; фотографии танков — общественное достояние (ВВС и армия США).</p>
+        <a class="footer__up" href="#top"><span data-i18n="common.footer.up">Наверх</span> <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+  <!-- ================= RESET DIALOG ================= -->
+  <dialog class="confirm-dialog" id="reset-dialog" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-text">
+    <div class="confirm-dialog__inner">
+      <span class="confirm-dialog__icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </span>
+      <h2 id="reset-dialog-title" data-i18n="dialog.title">Сбросить прогресс?</h2>
+      <p id="reset-dialog-text" data-i18n="dialog.text">Все отметки в чек-листе будут удалены. Это действие нельзя отменить.</p>
+      <div class="confirm-dialog__actions">
+        <button class="btn btn--ghost" type="button" data-dialog-action="cancel" autofocus data-i18n="dialog.cancel">Оставить прогресс</button>
+        <button class="btn btn--primary" type="button" data-dialog-action="confirm" data-i18n="dialog.confirm">Сбросить</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/index-i18n.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
